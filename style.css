@@ -1,0 +1,446 @@
+/* =========================================================
+   Newsletter Signup Modal — Stylesheet
+   Sections:
+   1. Base / reset
+   2. Landing page
+   3. Modal overlay & modal shell
+   4. Form & messages
+   5. Animations
+   6. Responsive rules
+   ========================================================= */
+
+/* ===== 1. Base / reset ===== */
+:root {
+  --bg: #0f1120;
+  --bg-soft: #171a2e;
+  --text: #eef0ff;
+  --text-muted: #9aa0c0;
+  --accent: #7c5cff;
+  --accent-strong: #6743ff;
+  --accent-glow: rgba(124, 92, 255, 0.45);
+  --success: #38d39f;
+  --error: #ff6b7d;
+  --surface: #ffffff;
+  --surface-text: #1a1c2e;
+  --surface-muted: #6b7091;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --shadow: 0 30px 80px -20px rgba(10, 12, 30, 0.65);
+  --font: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 92, 255, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(56, 211, 159, 0.14), transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 2. Landing page ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 6vw, 80px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 16px;
+  box-shadow: 0 8px 20px -6px var(--accent-glow);
+}
+
+.brand-name {
+  font-size: 1.15rem;
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(16px, 3vw, 34px);
+}
+
+.site-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--text);
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(40px, 8vw, 120px) clamp(20px, 6vw, 80px);
+  max-width: 760px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-title {
+  margin: 0 0 22px;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.highlight {
+  background: linear-gradient(120deg, var(--accent), #38d39f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text {
+  margin: 0 0 34px;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+.cta-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 16px 34px -12px var(--accent-glow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 42px -12px var(--accent-glow);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+.site-footer {
+  padding: 24px clamp(20px, 6vw, 80px);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ===== 3. Modal overlay & modal shell ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 9, 20, 0.66);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  /* Hidden by default; JS toggles .is-open */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  color: var(--surface-text);
+  border-radius: var(--radius-lg);
+  padding: 40px 34px 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  /* Starting state for the pop animation */
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.modal-overlay.is-open .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f2f8;
+  color: #5b6079;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  background: #e6e7f1;
+  color: #1a1c2e;
+  transform: rotate(90deg);
+}
+
+.modal-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.modal-badge {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 14px 28px -10px var(--accent-glow);
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--surface-text);
+}
+
+.modal-description {
+  margin: 0 0 26px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--surface-muted);
+}
+
+.modal-footnote {
+  margin: 18px 0 0;
+  font-size: 0.76rem;
+  color: #9aa0b8;
+}
+
+/* Prevent page scroll while modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* ===== 4. Form & messages ===== */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.email-input {
+  width: 100%;
+  padding: 15px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--surface-text);
+  background: #f6f7fb;
+  border: 1.5px solid #e3e5f0;
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.email-input::placeholder {
+  color: #a3a8c0;
+}
+
+.email-input:focus {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.15);
+}
+
+/* Error styling for the input */
+.email-input.is-invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px rgba(255, 107, 125, 0.14);
+}
+
+.form-message {
+  min-height: 18px;
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.4;
+  color: var(--error);
+  transition: color 0.2s ease;
+}
+
+.form-message.is-success {
+  color: var(--success);
+}
+
+.subscribe-button {
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 14px 26px -12px var(--accent-glow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.subscribe-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px -12px var(--accent-glow);
+}
+
+.subscribe-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.subscribe-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ===== 5. Animations ===== */
+@keyframes successPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+.modal.is-success .modal-badge {
+  animation: successPulse 0.4s ease;
+  background: linear-gradient(135deg, #38d39f, #22b583);
+  box-shadow: 0 14px 28px -10px rgba(56, 211, 159, 0.5);
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ===== 6. Responsive rules ===== */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 18px 20px;
+  }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 40px 20px 60px;
+  }
+
+  .modal {
+    padding: 34px 22px 26px;
+    border-radius: 20px;
+  }
+
+  .modal-title {
+    font-size: 1.4rem;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-nav a {
+    font-size: 0.85rem;
+  }
+
+  .modal {
+    padding: 30px 18px 22px;
+  }
+}

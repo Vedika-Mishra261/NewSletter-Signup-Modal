@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Subscribe to our newsletter for weekly tips, guides and updates." />
+  <title>Inkwell — Newsletter Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Background landing page ===== -->
+  <header class="site-header">
+    <a href="#" class="brand" aria-label="Inkwell home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-name">Inkwell</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#">Stories</a>
+      <a href="#">Guides</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <p class="eyebrow">The weekly dispatch</p>
+    <h1 class="hero-title">Ideas worth<br /><span class="highlight">reading twice.</span></h1>
+    <p class="hero-text">
+      A calm, thoughtful newsletter on writing, design and building things on the
+      web. No noise — just one good read every Friday.
+    </p>
+    <button type="button" class="cta-button" id="openModalBtn">Join the newsletter</button>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with care · © <span id="year">2026</span> Inkwell</p>
+  </footer>
+
+  <!-- ===== Newsletter Modal ===== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div
+      class="modal"
+      id="newsletterModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalDescription"
+    >
+      <!-- Close button -->
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close newsletter popup">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Decorative icon -->
+      <div class="modal-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="modalTitle">Get the good stuff</h2>
+      <p class="modal-description" id="modalDescription">
+        Join 12,000+ readers and get one thoughtful email every week.
+        Unsubscribe anytime — no hard feelings.
+      </p>
+
+      <!-- Signup form -->
+      <form class="signup-form" id="signupForm" novalidate>
+        <label class="sr-only" for="emailInput">Email address</label>
+        <div class="input-group">
+          <input
+            type="email"
+            id="emailInput"
+            name="email"
+            class="email-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            aria-describedby="formMessage"
+          />
+        </div>
+
+        <!-- Validation / status message -->
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="subscribe-button" id="subscribeBtn" disabled>
+          Subscribe
+        </button>
+      </form>
+
+      <p class="modal-footnote">We respect your inbox. Your email stays private.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
